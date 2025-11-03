@@ -60,7 +60,7 @@ sap.ui.define([
                     .then(() => {
                         //MessageToast.show("Livro atualizado com sucesso!");
                         this._oEditContext = null;
-
+//teste git
                         const oTable = this.byId("bookTable");
                         oTable.removeSelections(true);
 
