@@ -1,0 +1,30 @@
+get http://localhost:4004/odata/v4/catalog/Books
+
+###
+get http://localhost:4004/odata/v4/catalog/Books(11111111-1111-1111-1111-111111111111)
+
+###insert
+POST http://localhost:4004/odata/v4/catalog/Books
+Content-Type: application/json
+
+{
+  "ID": "4fa85f64-5717-4562-b3fc-2c963f66afa6",
+  "title": "Introdução ao CAP-V2",
+  "author": "Rafael Costa",
+  "price": 129.90,
+  "stock": 25
+}
+
+###update
+PATCH http://localhost:4004/odata/v4/catalog/Books(4fa85f64-5717-4562-b3fc-2c963f66afa6)
+Content-Type: application/json
+
+{
+  "title": "Introdução ao CAP-V2-Plus",
+  "author": "Rafael Costa",
+  "price": 129.90,
+  "stock": 25
+}
+
+###delete
+DELETE http://localhost:4004/odata/v4/catalog/Books(4fa85f64-5717-4562-b3fc-2c963f66afa6)

@@ -1,0 +1,185 @@
+<mvc:View
+    controllerName="custombookshop.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:tnt="sap.tnt"
+    xmlns:l="sap.ui.layout"
+    height="100%">
+
+    <tnt:ToolPage id="mainToolPage">
+
+        <!-- TOOL HEADER -->
+        <tnt:header>
+            <tnt:ToolHeader id="bookshopHeader">
+                <Button icon="sap-icon://menu2" type="Transparent" tooltip="Menu" press=".onToggleSideNav" />
+
+                <Image
+                    src="https://upload.wikimedia.org/wikipedia/commons/3/30/Petrobras_logo.svg"
+                    decorative="false"
+                    width="100px"
+                    height="40px"
+                    press=".onLogoPressed"
+                    tooltip="Petrobras Logo"
+                    class="sapUiTinyMarginEnd" />
+
+                <Title text="Bookshop Manager" wrapping="false" id="headerTitle" />
+                <ToolbarSpacer />
+
+                <SearchField width="20rem" id="searchBooks" placeholder="Buscar livros..." liveChange=".onSearch" />
+                <Button icon="sap-icon://bell" type="Transparent" tooltip="Notificações" />
+                <tnt:ToolHeaderUtilitySeparator />
+            </tnt:ToolHeader>
+        </tnt:header>
+
+        <!-- MENU LATERAL -->
+        <tnt:sideContent>
+            <tnt:SideNavigation id="sideNavigation" expanded="true">
+                <tnt:NavigationList>
+                    <tnt:NavigationListItem text="Home" icon="sap-icon://home" press=".onNavHome" />
+                    <tnt:NavigationListGroup text="Livros">
+                        <tnt:NavigationListItem text="Adicionar Livro" icon="sap-icon://add" press=".onNavAddBook" />
+                        <tnt:NavigationListItem text="Listar Livros" icon="sap-icon://list" press=".onNavListBooks" />
+                    </tnt:NavigationListGroup>
+                </tnt:NavigationList>
+                <tnt:fixedItem>
+                    <tnt:NavigationList>
+                        <tnt:NavigationListItem text="Sair" icon="sap-icon://log" press=".onLogout" />
+                    </tnt:NavigationList>
+                </tnt:fixedItem>
+            </tnt:SideNavigation>
+        </tnt:sideContent>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <tnt:mainContents>
+            <Page id="page" title="Gerenciar Livros">
+                <content>
+
+                    <!-- Painel de Cadastro -->
+                    <Panel id="panelCadastro" width="auto" class="sapUiResponsiveMargin sapUiNoContentPadding">
+                        <headerToolbar>
+                            <OverflowToolbar>
+                                <Title text="Cadastro de Livro" id="cadastroTitle" />
+                                <ToolbarSpacer />
+                            </OverflowToolbar>
+                        </headerToolbar>
+
+                        <content>
+                            <VBox class="sapUiSmallMargin">
+
+                                <!-- Título e Autor -->
+                                <HBox class="sapUiSmallMarginBottom sapUiMediumMarginTop">
+                                    <VBox class="sapUiSmallMarginEnd">
+                                        <Label text="Título" labelFor="title" />
+                                        <Input id="title" placeholder="Digite o título" value="{form>/title}" width="250px" />
+                                    </VBox>
+
+                                    <VBox>
+                                        <Label text="Autor" labelFor="author_name" />
+                                        <Input id="author_name" placeholder="Digite o autor" value="{form>/author}" width="250px" />
+                                    </VBox>
+                                </HBox>
+
+                                <!-- Preço e Estoque -->
+                                <HBox class="sapUiSmallMarginBottom">
+                                    <VBox class="sapUiSmallMarginEnd">
+                                        <Label text="Preço" labelFor="price" />
+                                        <Input id="price" placeholder="Digite o preço" type="Number" value="{form>/price}" width="250px" />
+                                    </VBox>
+
+                                    <VBox>
+                                        <Label text="Estoque" labelFor="stock" />
+                                        <Input id="stock" placeholder="Quantidade em estoque" type="Number" value="{form>/stock}" width="250px" />
+                                    </VBox>
+                                </HBox>
+
+                                <!-- Localização e Gênero -->
+                                <HBox class="sapUiSmallMarginBottom">
+                                    <VBox class="sapUiSmallMarginEnd">
+                                        <Label text="Localização" labelFor="location" />
+                                        <Input id="location" placeholder="Digite a localização" value="{form>/location}" width="250px" />
+                                    </VBox>
+
+                                    <VBox>
+                                        <Label text="Gênero" labelFor="genre" />
+                                        <Input id="genre" placeholder="Digite o gênero" value="{form>/genre}" width="250px" />
+                                    </VBox>
+                                </HBox>
+
+                                <!-- Botões -->
+                                <HBox class="sapUiSmallMarginTop">
+                                    <Button id="btnSave" text="Salvar" type="Emphasized" press=".submit" />
+                                    <Button text="Cancelar" press=".onCancel" class="sapUiTinyMarginBegin" />
+                                </HBox>
+
+                            </VBox>
+                        </content>
+                    </Panel>
+
+                    <!-- Painel de Lista (Tabela com MultiSelect + Edit/Delete) -->
+                    <Panel id="panelLista" visible="false" width="auto" class="sapUiResponsiveMargin sapUiNoContentPadding sapUiMediumMarginTop">
+                        <headerToolbar>
+                            <OverflowToolbar>
+                                <Title text="Livros Cadastrados" />
+                                <ToolbarSpacer />
+                                <SearchField id="listSearch" width="20rem" placeholder="Buscar por título ou autor..." liveChange=".onListSearch" />
+                                <Button icon="sap-icon://refresh" tooltip="Atualizar" press=".onRefreshList" />
+                                <Button
+                                    id="btnEditBook"
+                                    text="Editar Selecionado"
+                                    icon="sap-icon://edit"
+                                    type="Emphasized"
+                                    tooltip="Editar livro selecionado"
+                                    press=".onEditSelected"
+                                    class="sapUiTinyMarginBegin"
+                                />
+                                <Button
+                                    id="btnDeleteBooks"
+                                    text="Excluir Selecionados"
+                                    icon="sap-icon://delete"
+                                    type="Reject"
+                                    tooltip="Excluir livros selecionados"
+                                    press=".onDeleteSelected"
+                                    class="sapUiTinyMarginBegin"
+                                />
+                            </OverflowToolbar>
+                        </headerToolbar>
+
+                        <content>
+                            <!-- Tabela com seleção múltipla -->
+                            <Table
+                                id="bookTable"
+                                mode="MultiSelect"
+                                items="{path: '/Books'}"
+                                inset="false"
+                                class="sapUiResponsiveMargin"
+                                growing="true"
+                                noDataText="Nenhum livro cadastrado.">
+
+                                <columns>
+                                    <Column><Text text="Título" /></Column>
+                                    <Column><Text text="Autor" /></Column>
+                                    <Column hAlign="End"><Text text="Preço" /></Column>
+                                    <Column><Text text="Gênero" /></Column>
+                                    <Column><Text text="Localização" /></Column>
+                                </columns>
+
+                                <items>
+                                    <ColumnListItem type="Inactive">
+                                        <cells>
+                                            <Text text="{title}" />
+                                            <Text text="{author}" />
+                                            <Text text="{= ${price} ? 'R$ ' + ${price} : '' }" />
+                                            <Text text="{genre}" />
+                                            <Text text="{location}" />
+                                        </cells>
+                                    </ColumnListItem>
+                                </items>
+                            </Table>
+                        </content>
+                    </Panel>
+
+                </content>
+            </Page>
+        </tnt:mainContents>
+    </tnt:ToolPage>
+</mvc:View>
